@@ -107,6 +107,7 @@
             background: linear-gradient(90deg,#6d3b1f,#a35c2f, #6d3b1f);
         }
 
+        
         /*彩灯*/
         .light{
             position: absolute;
@@ -176,10 +177,108 @@
         transform: translateY(110vh) rotate(360deg);
       }
     }
+
+    .gift {
+    position: absolute;
+    z-index: 15;
+    font-size: 42px;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.3s ease;
+    filter: drop-shadow(0 0 8px rgba(255, 150, 220, 0.9));
+    }
+
+    .gift:hover {
+    transform: scale(1.25) rotate(8deg);
+    }
+
+    .gift-1 {
+    left: 133px;
+    top: 160px;
+    }
+
+    .gift-2 {
+    left: 181px;
+    top: 240px;
+    }
+
+    .gift-3 {
+    left: 87px;
+    top: 413px;
+    }
+
+    .gift-4 {
+    left: 196px;
+    top: 364px;
+    }
+
+    .gift-5 {
+    left: 108px;
+    top: 278px;
+    }
+
+    .message-box {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  background: rgba(40, 10, 45, 0.65);
+}
+
+    .message-box.show {
+    display: flex;
+    }
+
+    .message-content {
+    position: relative;
+    width: 320px;
+    padding: 35px 25px;
+    border: 2px solid #ff9ed2;
+    border-radius: 20px;
+    text-align: center;
+    color: white;
+    background: linear-gradient(135deg, #d94eaa, #8d4bbb);
+    box-shadow: 0 0 30px #ff70bd;
+    animation: popup 0.35s ease;
+    }
+
+    .message-gift {
+    font-size: 60px;
+    }
+
+    #messageText {
+    font-size: 20px;
+    line-height: 1.6;
+    }
+
+    .close-btn {
+    position: absolute;
+    top: 8px;
+    right: 14px;
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+    }
+
+    @keyframes popup {
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+    }
     </style>
 </head>
 <body>
-    <h1 class="title">Merry Christmas</h1>
+    <h1 class="title">Merry Christmas邬大！</h1>
 
     <div class="tree">
     <div class="star">★</div>
@@ -188,10 +287,26 @@
     <div class="tree-layer layer-2"></div>
     <div class="tree-layer layer-3"></div>
 
-    <div class="trunk"></div>
-  </div
+    <div class="gift gift-1" data-message="愿你圣诞快乐，每天都有好心情！">😻</div>
+    <div class="gift gift-2" data-message="愿所有美好都如期而至！">😘</div>
+    <div class="gift gift-3" data-message="愿你被温柔以待，平安喜乐！">❤️</div>
+    <div class="gift gift-4" data-message="愿你的新年充满惊喜和好运！">🎄</div>
+    <div class="gift gift-5" data-message="邬大，祝你发大财！">💰</div>
 
+    <div class="trunk"></div>
+
+    </div>
+
+   
   <div class="ground"></div>
+
+  <div class="message-box" id="messageBox">
+  <div class="message-content">
+    <button class="close-btn" id="closeBtn">×</button>
+    <div class="message-gift">🎁</div>
+    <p id="messageText"></p>
+  </div>
+</div>
   <script>
     const tree =document.querySelector(".tree");
 
@@ -264,8 +379,36 @@
 
     createLights();
 
-    // 每隔 180 毫秒生成一片雪花
-    setInterval(createSnowflake, 180);
+        // 每隔 180 毫秒生成一片雪花
+        setInterval(createSnowflake, 180);
+
+        const gifts = document.querySelectorAll(".gift");
+    const messageBox = document.querySelector("#messageBox");
+    const messageText = document.querySelector("#messageText");
+    const closeBtn = document.querySelector("#closeBtn");
+
+    gifts.forEach((gift) => {
+    gift.addEventListener("click", () => {
+        messageText.textContent = gift.dataset.message;
+        messageBox.classList.add("show");
+    });
+    });
+
+    closeBtn.addEventListener("click", () => {
+    messageBox.classList.remove("show");
+    });
+
+    messageBox.addEventListener("click", (event) => {
+    if (event.target === messageBox) {
+        messageBox.classList.remove("show");
+    }
+    });
+
+    const treeElement = document.querySelector(".tree");
+
+
+  
   </script>
+  
 </body>
 </html>
