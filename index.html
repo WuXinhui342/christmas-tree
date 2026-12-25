@@ -377,6 +377,27 @@
     background: rgba(148, 46, 124, 0.42);
     filter: blur(12px);
     }
+
+    /* 电脑端不换行 */
+.mobile-break {
+  display: inline;
+}
+
+/* 手机端在这里换行 */
+@media (max-width: 600px) {
+  .mobile-break {
+    display: block;
+  }
+
+  .title {
+    width: 100%;
+    padding: 0 15px;
+    font-size: 27px;
+    line-height: 1.4;
+    text-align: center;
+    letter-spacing: 2px;
+  }
+}
     </style>
 </head>
 <body>
