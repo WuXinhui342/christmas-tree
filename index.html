@@ -57,55 +57,144 @@
             animation: starGlow 3s infinite alternate;
         }
 
-        /*树叶*/
-        .tree-layer{
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 0;
-            height: 0;
-            border-left: solid transparent;
-            border-right: solid transparent;
-            border-bottom: solid #fa90df;
-            filter: drop-shadow(0 8px 8px rgba(0,0,0,0,3));
-        }
+            /* 立体树冠 */
+    .tree-layer {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 50% 50% 18% 18%;
+    clip-path: polygon(
+        50% 0%,
+        100% 88%,
+        86% 83%,
+        78% 92%,
+        65% 86%,
+        53% 96%,
+        40% 87%,
+        27% 94%,
+        16% 84%,
+        0% 88%
+    );
 
-        .layer-1{
-            top: 80px;
-            border-left-width: 90px;
-            border-right-width: 90px;
-            border-bottom-width: 150px;
-            z-index: 4;
-        }
+    /* 从左侧高光到右侧阴影 */
+    background:
+        radial-gradient(
+        circle at 32% 30%,
+        rgba(255, 255, 255, 0.65),
+        transparent 18%
+        ),
+        linear-gradient(
+        110deg,
+        #ffd8ef 0%,
+        #ff9ed2 28%,
+        #ef68b4 58%,
+        #b72c86 100%
+        );
 
-        .layer-2{
-            top: 150px;
-            border-left-width: 130px;
-            border-right-width: 130px;
-            border-bottom-width: 210px;
-            z-index: 3;
-        }
+    box-shadow:
+        inset 16px 0 20px rgba(255, 255, 255, 0.22),
+        inset -18px -8px 25px rgba(91, 7, 67, 0.35);
 
-        .layer-3{
-            top: 240px;
-            border-left-width: 170px;
-            border-right-width: 170px;
-            border-bottom-width: 260px;
-            z-index: 2;
-        }
+    filter:
+        drop-shadow(0 13px 8px rgba(45, 5, 35, 0.36))
+        drop-shadow(0 0 10px rgba(255, 112, 189, 0.35));
+    }
 
+    /* 每层树叶上的柔和高光 */
+    .tree-layer::before {
+    content: "";
+    position: absolute;
+    top: 18%;
+    left: 24%;
+    width: 22%;
+    height: 52%;
+    border-radius: 50%;
+    transform: rotate(24deg);
+    background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.52),
+        transparent
+    );
+    filter: blur(5px);
+    }
+
+    /* 第一层 */
+    .layer-1 {
+    top: 86px;
+    width: 190px;
+    height: 165px;
+    z-index: 4;
+    }
+
+    /* 第二层 */
+    .layer-2 {
+    top: 166px;
+    width: 275px;
+    height: 220px;
+    z-index: 3;
+
+    background:
+        radial-gradient(
+        circle at 32% 30%,
+        rgba(255, 255, 255, 0.55),
+        transparent 18%
+        ),
+        linear-gradient(
+        110deg,
+        #ffc5e5 0%,
+        #f67fc2 30%,
+        #dc4aa1 63%,
+        #99206f 100%
+        );
+    }
+
+    /* 第三层 */
+    .layer-3 {
+    top: 270px;
+    width: 355px;
+    height: 270px;
+    z-index: 2;
+
+    background:
+        radial-gradient(
+        circle at 32% 30%,
+        rgba(255, 255, 255, 0.48),
+        transparent 18%
+        ),
+        linear-gradient(
+        110deg,
+        #ffb3dd 0%,
+        #ed6bb6 30%,
+        #c83c91 63%,
+        #761653 100%
+        );
+    }
         /*树干*/
-        .trunk{
-            position: absolute;
-            bottom: 10px;
-            left: 50%;
-            width: 65px;
-            height: 100px;
-            z-index: 1;
-            transform: translateX(-50%);
-            border-radius: 8px;
-            background: linear-gradient(90deg,#6d3b1f,#a35c2f, #6d3b1f);
-        }
+            .trunk {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 70px;
+    height: 110px;
+    z-index: 1;
+    transform: translateX(-50%);
+    border-radius: 12px 12px 5px 5px;
+
+    background:
+        linear-gradient(
+        90deg,
+        #4d2118 0%,
+        #9c5637 25%,
+        #c98252 48%,
+        #874126 72%,
+        #3e1914 100%
+        );
+
+    box-shadow:
+        inset 8px 0 8px rgba(255, 255, 255, 0.15),
+        inset -10px 0 10px rgba(31, 4, 16, 0.35),
+        0 10px 15px rgba(0, 0, 0, 0.35);
+    }
 
         
         /*彩灯*/
@@ -239,7 +328,7 @@
     border-radius: 20px;
     text-align: center;
     color: white;
-    background: linear-gradient(135deg, #d94eaa, #8d4bbb);
+    background: linear-gradient(135deg, #dc94c4, #8d4bbb);
     box-shadow: 0 0 30px #ff70bd;
     animation: popup 0.35s ease;
     }
@@ -275,6 +364,19 @@
         transform: scale(1);
     }
     }
+
+        .tree-shadow {
+    position: absolute;
+    left: 50%;
+    bottom: -3px;
+    width: 290px;
+    height: 38px;
+    z-index: 0;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: rgba(148, 46, 124, 0.42);
+    filter: blur(12px);
+    }
     </style>
 </head>
 <body>
@@ -286,12 +388,15 @@
     <div class="tree-layer layer-1"></div>
     <div class="tree-layer layer-2"></div>
     <div class="tree-layer layer-3"></div>
+    <div class="tree-shadow"></div>
 
     <div class="gift gift-1" data-message="愿你圣诞快乐，每天都有好心情！">😻</div>
     <div class="gift gift-2" data-message="愿所有美好都如期而至！">😘</div>
     <div class="gift gift-3" data-message="愿你被温柔以待，平安喜乐！">❤️</div>
     <div class="gift gift-4" data-message="愿你的新年充满惊喜和好运！">🎄</div>
     <div class="gift gift-5" data-message="邬大，祝你发大财！">💰</div>
+
+  
 
     <div class="trunk"></div>
 
