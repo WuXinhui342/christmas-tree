@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+
+    <title>邬大专属圣诞树</title>
+
+    <style>
+        *{
+            box-sizing: border-box;
+        }
+
+        body{
+            margin: 0;
+            min-height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial,sans-serif;
+            background: 
+                radial-gradient(circle at center,#173b55,#07121f 70%);
+        }
+
+        /*页面标题*/
+        .title{
+            position: absolute;
+            top: 30px;
+            color: white;
+            font-size: 36px;
+            letter-spacing: 4px;
+            text-shadow: 0 0 10px #ffffff;
+
+        }
+
+        /*圣诞树整体*/
+        .tree{
+            position: relative;
+            width: 360px;
+            height: 560px;
+        }
+
+        /*树顶星星*/
+        .star{
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            z-index: 10;
+            color: #ffd700;
+            font-size: 74px;
+            transform: translateX(-50%);
+            text-shadow: 
+                0 0 10px #fff,
+                0 0 20px #ffd700,
+                0 0 40px #ff9800;
+            animation: starGlow 3s infinite alternate;
+        }
+
+        /*树叶*/
+        .tree-layer{
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: solid transparent;
+            border-right: solid transparent;
+            border-bottom: solid #fa90df;
+            filter: drop-shadow(0 8px 8px rgba(0,0,0,0,3));
+        }
+
+        .layer-1{
+            top: 80px;
+            border-left-width: 90px;
+            border-right-width: 90px;
+            border-bottom-width: 150px;
+            z-index: 4;
+        }
+
+        .layer-2{
+            top: 150px;
+            border-left-width: 130px;
+            border-right-width: 130px;
+            border-bottom-width: 210px;
+            z-index: 3;
+        }
+
+        .layer-3{
+            top: 240px;
+            border-left-width: 170px;
+            border-right-width: 170px;
+            border-bottom-width: 260px;
+            z-index: 2;
+        }
+
+        /*树干*/
+        .trunk{
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            width: 65px;
+            height: 100px;
+            z-index: 1;
+            transform: translateX(-50%);
+            border-radius: 8px;
+            background: linear-gradient(90deg,#6d3b1f,#a35c2f, #6d3b1f);
+        }
+
+        
+        /*彩灯*/
+        .light{
+            position: absolute;
+            z-index: 8;
+            width: 17px;
+            height: 17px;
+            border-radius: 50%;
+            background: var(--color);
+            box-shadow:
+            0 0 8px var(--color),
+            0 0 18px var(--color),
+            0 0 30px var(--color);
+            animation: blink 1.2s infinite alternate;
+            animation-delay: var(--delay);
+        }
+
+        /*地面的雪*/
+        .ground {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 55px;
+            border-radius: 50% 50% 0 0;
+            background: rgba(255, 255, 255, 0.92);
+            box-shadow: 0 -10px 30px rgba(255, 255, 255, 0.25);
+        }
+
+        /*飘落的雪花*/
+        .snowflake{
+            position: fixed;
+            top: -30px;
+            z-index: 20;
+            color: white;
+            pointer-events: none;
+            user-select: none;
+            animation: snowfall linear forwards;
+        }
+
+        @keyframes starGlow {
+            form{
+                transform: translateX(-50%) scale(0.9) rotate(-10deg);
+            }
+
+            to{
+                transform:  translateX(-50%) scale(1.1) rotate(10deg);
+            }
+            }
+
+        @keyframes blink {
+            from {
+                opacity: 0.35;
+                transform: scale(0.75);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1.25);
+            }
+            }
+
+        @keyframes snowfall {
+      from {
+        transform: translateY(0) rotate(0deg);
+      }
+
+      to {
+        transform: translateY(110vh) rotate(360deg);
+      }
+    }
+
+    .gift {
+    position: absolute;
+    z-index: 15;
+    font-size: 42px;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.3s ease;
+    filter: drop-shadow(0 0 8px rgba(255, 150, 220, 0.9));
+    }
+
+    .gift:hover {
+    transform: scale(1.25) rotate(8deg);
+    }
+
+    .gift-1 {
+    left: 133px;
+    top: 160px;
+    }
+
+    .gift-2 {
+    left: 181px;
+    top: 240px;
+    }
+
+    .gift-3 {
+    left: 87px;
+    top: 413px;
+    }
+
+    .gift-4 {
+    left: 196px;
+    top: 364px;
+    }
+
+    .gift-5 {
+    left: 108px;
+    top: 278px;
+    }
+
+    .message-box {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  background: rgba(40, 10, 45, 0.65);
+}
+
+    .message-box.show {
+    display: flex;
+    }
+
+    .message-content {
+    position: relative;
+    width: 320px;
+    padding: 35px 25px;
+    border: 2px solid #ff9ed2;
+    border-radius: 20px;
+    text-align: center;
+    color: white;
+    background: linear-gradient(135deg, #d94eaa, #8d4bbb);
+    box-shadow: 0 0 30px #ff70bd;
+    animation: popup 0.35s ease;
+    }
+
+    .message-gift {
+    font-size: 60px;
+    }
+
+    #messageText {
+    font-size: 20px;
+    line-height: 1.6;
+    }
+
+    .close-btn {
+    position: absolute;
+    top: 8px;
+    right: 14px;
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+    }
+
+    @keyframes popup {
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+    }
+    </style>
+</head>
+<body>
+    <h1 class="title">Merry Christmas邬大！</h1>
+
+    <div class="tree">
+    <div class="star">★</div>
+
+    <div class="tree-layer layer-1"></div>
+    <div class="tree-layer layer-2"></div>
+    <div class="tree-layer layer-3"></div>
+
+    <div class="gift gift-1" data-message="愿你圣诞快乐，每天都有好心情！">😻</div>
+    <div class="gift gift-2" data-message="愿所有美好都如期而至！">😘</div>
+    <div class="gift gift-3" data-message="愿你被温柔以待，平安喜乐！">❤️</div>
+    <div class="gift gift-4" data-message="愿你的新年充满惊喜和好运！">🎄</div>
+    <div class="gift gift-5" data-message="邬大，祝你发大财！">💰</div>
+
+    <div class="trunk"></div>
+
+    </div>
+
+   
+  <div class="ground"></div>
+
+  <div class="message-box" id="messageBox">
+  <div class="message-content">
+    <button class="close-btn" id="closeBtn">×</button>
+    <div class="message-gift">🎁</div>
+    <p id="messageText"></p>
+  </div>
+</div>
+  <script>
+    const tree =document.querySelector(".tree");
+
+    const colors=[
+        "#ff0000",
+        "#ffff00",
+        "#00ffff",
+        "#ff00ff"
+    ]
+
+     // 在圣诞树区域生成彩灯
+    function createLights() {
+      const lightPositions = [
+        [170, 150],
+        [135, 210],
+        [205, 215],
+        [105, 275],
+        [165, 270],
+        [235, 280],
+        [70, 350],
+        [130, 345],
+        [195, 355],
+        [275, 360],
+        [50, 430],
+        [115, 420],
+        [180, 440],
+        [245, 425],
+        [305, 440]
+      ];
+
+      lightPositions.forEach(([left, top], index) => {
+        const light = document.createElement("span");
+
+        light.className = "light";
+        light.style.left = `${left}px`;
+        light.style.top = `${top}px`;
+        light.style.setProperty(
+          "--color",
+          colors[index % colors.length]
+        );
+        light.style.setProperty(
+          "--delay",
+          `${(index % 5) * 0.2}s`
+        );
+
+        tree.appendChild(light);
+      });
+    }
+
+    // 生成一片雪花
+    function createSnowflake() {
+      const snowflake = document.createElement("div");
+
+      snowflake.className = "snowflake";
+      snowflake.textContent = Math.random() > 0.5 ? "❄" : "●";
+
+      snowflake.style.left = `${Math.random() * 100}vw`;
+      snowflake.style.fontSize = `${8 + Math.random() * 18}px`;
+      snowflake.style.opacity = 0.3 + Math.random() * 0.7;
+      snowflake.style.animationDuration =
+        `${4 + Math.random() * 6}s`;
+
+      document.body.appendChild(snowflake);
+
+      // 动画结束后删除雪花，避免页面元素越来越多
+      setTimeout(() => {
+        snowflake.remove();
+      }, 10000);
+    }
+
+    createLights();
+
+        // 每隔 180 毫秒生成一片雪花
+        setInterval(createSnowflake, 180);
+
+        const gifts = document.querySelectorAll(".gift");
+    const messageBox = document.querySelector("#messageBox");
+    const messageText = document.querySelector("#messageText");
+    const closeBtn = document.querySelector("#closeBtn");
+
+    gifts.forEach((gift) => {
+    gift.addEventListener("click", () => {
+        messageText.textContent = gift.dataset.message;
+        messageBox.classList.add("show");
+    });
+    });
+
+    closeBtn.addEventListener("click", () => {
+    messageBox.classList.remove("show");
+    });
+
+    messageBox.addEventListener("click", (event) => {
+    if (event.target === messageBox) {
+        messageBox.classList.remove("show");
+    }
+    });
+
+    const treeElement = document.querySelector(".tree");
+
+
+  
+  </script>
+  
+</body>
+</html>
